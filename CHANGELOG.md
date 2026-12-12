@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Updated bundled device catalog database to v6 using the Dec 11, 2026 snapshot (`24,408` devices) and updated About screen snapshot metadata (#291)
+
 ## [2.8.0] - 2026-11-22
 
 ### Changed

@@ -66,7 +66,7 @@ class AboutPresenter(
     }
 
     private companion object {
-        // Export timestamp from android-device-catalog-parser catalog-metadata.json (2026-11-11T03:47:16Z)
-        const val CATALOG_SNAPSHOT_DATE = "Nov 11, 2026"
+        // Snapshot release timestamp from android-device-catalog-parser snapshot release (Dec 11, 2026)
+        const val CATALOG_SNAPSHOT_DATE = "Dec 11, 2026"
     }
 }

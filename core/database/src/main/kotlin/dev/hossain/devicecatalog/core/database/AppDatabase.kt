@@ -26,6 +26,9 @@ import androidx.room.RoomDatabase
  * - Added precomputed min_sdk, max_sdk, ram_min_mb, ram_max_mb, sort_score columns and indexes
  * - Added device_fts external-content FTS4 virtual table for fast multi-token search
  *
+ * Version 6 changes:
+ * - Updated bundled device catalog database with latest snapshot (24,408 devices)
+ *
  * - https://developer.android.com/training/data-storage/room
  */
 @Database(
@@ -38,11 +41,12 @@ import androidx.room.RoomDatabase
         DeviceScreenSize::class,
         DeviceSdkVersion::class,
     ],
-    version = 5,
+    version = 6,
     exportSchema = true,
     // https://developer.android.com/training/data-storage/room/migrating-db-versions
     // https://github.com/hossain-khan/android-weather-alert/issues/272#issuecomment-2629512823
     // https://medium.com/androiddevelopers/room-auto-migrations-d5370b0ca6eb
+    // Omit 4->5 and 5->6 so fallbackToDestructiveMigration recreates DB from updated devices.db asset.
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
