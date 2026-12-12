@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- Updated `android-device-catalog-parser` to `1.14` and applied patch updates (`agp` `9.5.3`, `androidTools` `32.5.3`, `ksp` `2.3.15`, `kotlinter` `5.7.1`, `ui-text-google-fonts` `1.13.1`, `lifecycle-runtime-ktx` `2.11.1`)
 - Updated bundled device catalog database to v6 using the Dec 11, 2026 snapshot (`24,408` devices) and updated About screen snapshot metadata (#291)
 
 ## [2.8.0] - 2026-11-22
