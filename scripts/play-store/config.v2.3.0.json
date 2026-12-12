@@ -97,7 +97,7 @@
     "tab_filter_sheet": "project-resources/screenshots/tablet-10in-v2.3.0/03_devices_filter_sheet.png",
     "tab_compare": "project-resources/screenshots/tablet-10in-v2.3.0/14_device_compare_side_by_side.png",
     "tab_spec_master": "project-resources/screenshots/tablet-10in-v2.3.0/16_spec_master_reveal.png",
-    "tab_codename_results": "project-resources/screenshots/tablet-10in-v2.3.0/10_codename_guess_results.png",
+    "tab_brand_challenge": "project-resources/screenshots/tablet-10in-v2.3.0/11_brand_challenge_question.png",
     "tab_stats_overview": "project-resources/screenshots/tablet-10in-v2.3.0/18_stats_overview.png",
     "tab_stats_explorer": "project-resources/screenshots/tablet-10in-v2.3.0/22_stats_explorer.png"
   },
@@ -277,12 +277,12 @@
       "crop_mode": "tablet"
     },
     {
-      "filename": "06_tablet_codename_quiz.png",
+      "filename": "06_tablet_brand_challenge.png",
       "theme": "light",
-      "eyebrow": "CODENAME GUESS",
-      "headline": "Crack device codenames",
-      "subtitle": "Match codenames to models and review every answer.",
-      "slot": "tab_codename_results",
+      "eyebrow": "BRAND CHALLENGE",
+      "headline": "Test your brand knowledge",
+      "subtitle": "Match device brands to manufacturers in a quick true-or-false quiz.",
+      "slot": "tab_brand_challenge",
       "crop_mode": "tablet"
     },
     {
