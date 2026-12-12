@@ -1,0 +1,347 @@
+{
+  "version": "v2.3.0",
+  "app_name": "Android Device Universe",
+  "app_icon": "project-resources/app-icon/catalog-icon-vibrant.svg",
+  "output_dir": "project-resources/google-play/generated/v2.3.0",
+  "brand": {
+    "accent": "#10B981",
+    "font_family": "Inter",
+    "font_woff2": "",
+    "google_fonts_css": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
+    "enable_grain": true
+  },
+  "themes": {
+    "dark": {
+      "bg": "#090D16",
+      "bg_accent": "radial-gradient(circle at 82% 18%, rgba(16, 185, 129, 0.20), transparent 55%), radial-gradient(circle at 10% 90%, rgba(96, 165, 250, 0.10), transparent 50%)",
+      "ink": "#F8FAFC",
+      "ink_sub": "rgba(248, 250, 252, 0.74)",
+      "eyebrow_bg": "rgba(16, 185, 129, 0.16)",
+      "eyebrow_ink": "#34D399",
+      "eyebrow_border": "rgba(16, 185, 129, 0.40)",
+      "grain_opacity": "0.045",
+      "bezel_shadow": "0 40px 90px rgba(0, 0, 0, 0.62), 0 12px 28px rgba(0, 0, 0, 0.45)"
+    },
+    "light": {
+      "bg": "#F1F5F9",
+      "bg_accent": "radial-gradient(circle at 85% 12%, rgba(16, 185, 129, 0.12), transparent 48%)",
+      "ink": "#0F172A",
+      "ink_sub": "rgba(15, 23, 42, 0.70)",
+      "eyebrow_bg": "rgba(5, 150, 105, 0.10)",
+      "eyebrow_ink": "#047857",
+      "eyebrow_border": "rgba(5, 150, 105, 0.30)",
+      "grain_opacity": "0.035",
+      "bezel_shadow": "0 36px 80px rgba(15, 23, 42, 0.26), 0 10px 24px rgba(15, 23, 42, 0.14)"
+    },
+    "accent_1": {
+      "bg": "#BFE3D3",
+      "bg_accent": "radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.36), transparent 52%)",
+      "ink": "#0F172A",
+      "ink_sub": "rgba(15, 23, 42, 0.76)",
+      "eyebrow_bg": "rgba(15, 23, 42, 0.08)",
+      "eyebrow_ink": "#064E3B",
+      "eyebrow_border": "rgba(15, 23, 42, 0.18)",
+      "grain_opacity": "0.04",
+      "bezel_shadow": "0 36px 80px rgba(15, 23, 42, 0.30), 0 10px 24px rgba(15, 23, 42, 0.16)"
+    },
+    "accent_2": {
+      "bg": "#C6D4EA",
+      "bg_accent": "radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.36), transparent 50%)",
+      "ink": "#0F172A",
+      "ink_sub": "rgba(15, 23, 42, 0.76)",
+      "eyebrow_bg": "rgba(15, 23, 42, 0.08)",
+      "eyebrow_ink": "#1E40AF",
+      "eyebrow_border": "rgba(15, 23, 42, 0.18)",
+      "grain_opacity": "0.04",
+      "bezel_shadow": "0 36px 80px rgba(15, 23, 42, 0.30), 0 10px 24px rgba(15, 23, 42, 0.16)"
+    },
+    "accent_3": {
+      "bg": "#D6CFEE",
+      "bg_accent": "radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.34), transparent 50%)",
+      "ink": "#0F172A",
+      "ink_sub": "rgba(15, 23, 42, 0.76)",
+      "eyebrow_bg": "rgba(15, 23, 42, 0.08)",
+      "eyebrow_ink": "#5B21B6",
+      "eyebrow_border": "rgba(15, 23, 42, 0.18)",
+      "grain_opacity": "0.04",
+      "bezel_shadow": "0 36px 80px rgba(15, 23, 42, 0.30), 0 10px 24px rgba(15, 23, 42, 0.16)"
+    }
+  },
+  "crop": {
+    "phone": { "top": 0.038, "bottom": 0.021 },
+    "foldable": { "top": 0.022, "bottom": 0.027 },
+    "tablet": { "top": 0.032, "bottom": 0.032 },
+    "tablet_fullscreen": { "top": 0.0, "bottom": 0.0 }
+  },
+  "screenshots": {
+    "phone_devices_list": "project-resources/screenshots/pixel-6pro-v2.3.0/01_devices_list.png",
+    "phone_devices_filtered": "project-resources/screenshots/pixel-6pro-v2.3.0/04_devices_filtered.png",
+    "phone_device_details": "project-resources/screenshots/pixel-6pro-v2.3.0/05_device_details_top.png",
+    "phone_quiz_hub": "project-resources/screenshots/pixel-6pro-v2.3.0/07_quiz_hub.png",
+    "phone_compare": "project-resources/screenshots/pixel-6pro-v2.3.0/14_device_compare_side_by_side.png",
+    "phone_spec_master": "project-resources/screenshots/pixel-6pro-v2.3.0/16_spec_master_reveal.png",
+    "phone_stats_overview": "project-resources/screenshots/pixel-6pro-v2.3.0/18_stats_overview.png",
+    "phone_stats_explorer": "project-resources/screenshots/pixel-6pro-v2.3.0/22_stats_explorer.png",
+
+    "fold_devices_list": "project-resources/screenshots/foldable-7.6-v2.3.0/01_devices_list.png",
+    "fold_devices_filtered": "project-resources/screenshots/foldable-7.6-v2.3.0/04_devices_filtered.png",
+    "fold_device_details": "project-resources/screenshots/foldable-7.6-v2.3.0/05_device_details_top.png",
+    "fold_compare": "project-resources/screenshots/foldable-7.6-v2.3.0/14_device_compare_side_by_side.png",
+    "fold_quiz_hub": "project-resources/screenshots/foldable-7.6-v2.3.0/07_quiz_hub.png",
+    "fold_spec_master": "project-resources/screenshots/foldable-7.6-v2.3.0/16_spec_master_reveal.png",
+    "fold_stats_overview": "project-resources/screenshots/foldable-7.6-v2.3.0/18_stats_overview.png",
+    "fold_stats_explorer": "project-resources/screenshots/foldable-7.6-v2.3.0/22_stats_explorer.png",
+
+    "tab_devices_list": "project-resources/screenshots/tablet-10in-v2.3.0/01_devices_list.png",
+    "tab_search": "project-resources/screenshots/tablet-10in-v2.3.0/02_devices_search.png",
+    "tab_filter_sheet": "project-resources/screenshots/tablet-10in-v2.3.0/03_devices_filter_sheet.png",
+    "tab_compare": "project-resources/screenshots/tablet-10in-v2.3.0/14_device_compare_side_by_side.png",
+    "tab_spec_master": "project-resources/screenshots/tablet-10in-v2.3.0/16_spec_master_reveal.png",
+    "tab_brand_challenge": "project-resources/screenshots/tablet-10in-v2.3.0/11_brand_challenge_question.png",
+    "tab_stats_overview": "project-resources/screenshots/tablet-10in-v2.3.0/18_stats_overview.png",
+    "tab_stats_explorer": "project-resources/screenshots/tablet-10in-v2.3.0/22_stats_explorer.png"
+  },
+  "phone_hero": {
+    "layout": "phone_panoramic",
+    "theme": "dark",
+    "eyebrow": "ANDROID DEVICE UNIVERSE",
+    "headline": "Every Android device, one app.",
+    "subtitle": "Browse 23,727 devices from the official Google Play Device Catalog.",
+    "right_eyebrow": "DEEP SPECS",
+    "right_headline": "Specs down to the GPU.",
+    "right_subtitle": "Codename, SoC, ABIs, SDK levels and display density for every model.",
+    "pills": ["OFFLINE", "FREE", "OPEN SOURCE"],
+    "primary_slot": "phone_devices_list",
+    "secondary_slot": "phone_device_details"
+  },
+  "phone_slides": [
+    {
+      "filename": "03_search_filters.png",
+      "theme": "light",
+      "eyebrow": "SEARCH & FILTER",
+      "headline": "Find any device in seconds",
+      "subtitle": "Filter by form factor, RAM, screen density and API level.",
+      "slot": "phone_devices_filtered"
+    },
+    {
+      "filename": "04_compare.png",
+      "theme": "accent_1",
+      "eyebrow": "COMPARE",
+      "headline": "Compare side by side",
+      "subtitle": "Line up 2 to 4 devices and see who wins on hardware.",
+      "slot": "phone_compare"
+    },
+    {
+      "filename": "05_quiz_hub.png",
+      "theme": "accent_2",
+      "eyebrow": "QUIZ HUB",
+      "headline": "Test your Android IQ",
+      "subtitle": "Codename Guess, Brand Challenge and Spec Master quizzes.",
+      "slot": "phone_quiz_hub"
+    },
+    {
+      "filename": "06_spec_master.png",
+      "theme": "accent_3",
+      "eyebrow": "SPEC MASTER",
+      "headline": "Quiz yourself on specs",
+      "subtitle": "Guess processors, GPUs and RAM from real devices.",
+      "slot": "phone_spec_master"
+    },
+    {
+      "filename": "07_catalog_stats.png",
+      "theme": "light",
+      "eyebrow": "CATALOG STATS",
+      "headline": "See the whole ecosystem",
+      "subtitle": "Form factors, top brands and SDK tiers at a glance.",
+      "slot": "phone_stats_overview"
+    },
+    {
+      "filename": "08_stats_explorer.png",
+      "theme": "dark",
+      "eyebrow": "STATS EXPLORER",
+      "headline": "Explore the data behind it",
+      "subtitle": "Rank RAM configs, processors and SDK versions across 23K devices.",
+      "slot": "phone_stats_explorer"
+    }
+  ],
+  "foldable_slides": [
+    {
+      "filename": "01_foldable_hero.png",
+      "theme": "dark",
+      "eyebrow": "BUILT FOR FOLDABLES",
+      "headline": "Unfold the whole Android catalog.",
+      "subtitle": "An adaptive two-column layout made for big inner displays.",
+      "slot": "fold_devices_list"
+    },
+    {
+      "filename": "02_foldable_filters.png",
+      "theme": "light",
+      "eyebrow": "SEARCH & FILTER",
+      "headline": "Narrow 23K devices down fast",
+      "subtitle": "Stack filters for brand, API level, RAM and screen density.",
+      "slot": "fold_devices_filtered"
+    },
+    {
+      "filename": "03_foldable_details.png",
+      "theme": "accent_1",
+      "eyebrow": "DEEP SPECS",
+      "headline": "Deep specs for any model",
+      "subtitle": "Phones, tablets, watches, TVs and Chromebooks, all in one place.",
+      "slot": "fold_device_details"
+    },
+    {
+      "filename": "04_foldable_compare.png",
+      "theme": "accent_2",
+      "eyebrow": "COMPARE",
+      "headline": "Wide-screen comparisons",
+      "subtitle": "The wide screen fits three devices side by side.",
+      "slot": "fold_compare"
+    },
+    {
+      "filename": "05_foldable_quiz_hub.png",
+      "theme": "light",
+      "eyebrow": "QUIZ HUB",
+      "headline": "Play while you learn",
+      "subtitle": "Codename Guess, Brand Challenge, Device Compare and Spec Master.",
+      "slot": "fold_quiz_hub"
+    },
+    {
+      "filename": "06_foldable_spec_master.png",
+      "theme": "accent_3",
+      "eyebrow": "SPEC MASTER",
+      "headline": "Know your chips",
+      "subtitle": "Guess processors and GPUs with instant answer reveals.",
+      "slot": "fold_spec_master"
+    },
+    {
+      "filename": "07_foldable_stats.png",
+      "theme": "accent_1",
+      "eyebrow": "CATALOG STATS",
+      "headline": "Ecosystem by the numbers",
+      "subtitle": "Form factor mix, top manufacturers and SDK tiers.",
+      "slot": "fold_stats_overview"
+    },
+    {
+      "filename": "08_foldable_stats_explorer.png",
+      "theme": "dark",
+      "eyebrow": "STATS EXPLORER",
+      "headline": "Dig into the data",
+      "subtitle": "Rank RAM configs, processors, form factors and SDK versions.",
+      "slot": "fold_stats_explorer"
+    }
+  ],
+  "tablet_slides": [
+    {
+      "filename": "01_tablet_hero.png",
+      "theme": "dark",
+      "eyebrow": "ANDROID DEVICE UNIVERSE",
+      "headline": "Every Android device, on the big screen.",
+      "subtitle": "Browse 23,727 devices in a roomy grid layout.",
+      "slot": "tab_devices_list",
+      "crop_mode": "tablet"
+    },
+    {
+      "filename": "02_tablet_search.png",
+      "theme": "light",
+      "eyebrow": "SEARCH",
+      "headline": "Search by name, codename or chip",
+      "subtitle": "Quick queries for Pixel, Galaxy, Tensor, Snapdragon and more.",
+      "slot": "tab_search",
+      "crop_mode": "tablet"
+    },
+    {
+      "filename": "03_tablet_filters.png",
+      "theme": "accent_1",
+      "eyebrow": "FILTERS",
+      "headline": "Filter by the specs you care about",
+      "subtitle": "Form factor, RAM, screen DPI and SDK version ranges.",
+      "slot": "tab_filter_sheet",
+      "crop_mode": "tablet"
+    },
+    {
+      "filename": "04_tablet_compare.png",
+      "theme": "accent_2",
+      "eyebrow": "COMPARE",
+      "headline": "Compare devices side by side",
+      "subtitle": "See RAM, processor and GPU differences across up to 4 devices.",
+      "slot": "tab_compare",
+      "crop_mode": "tablet"
+    },
+    {
+      "filename": "05_tablet_spec_master.png",
+      "theme": "accent_3",
+      "eyebrow": "SPEC MASTER",
+      "headline": "Guess the chip, learn the specs",
+      "subtitle": "Quiz yourself on processors and GPUs from real devices.",
+      "slot": "tab_spec_master",
+      "crop_mode": "tablet"
+    },
+    {
+      "filename": "06_tablet_brand_challenge.png",
+      "theme": "light",
+      "eyebrow": "BRAND CHALLENGE",
+      "headline": "Test your brand knowledge",
+      "subtitle": "Match device brands to manufacturers in a quick true-or-false quiz.",
+      "slot": "tab_brand_challenge",
+      "crop_mode": "tablet"
+    },
+    {
+      "filename": "07_tablet_stats.png",
+      "theme": "accent_1",
+      "eyebrow": "CATALOG STATS",
+      "headline": "The ecosystem at a glance",
+      "subtitle": "Total devices, manufacturers, form factors and SDK tiers.",
+      "slot": "tab_stats_overview",
+      "crop_mode": "tablet"
+    },
+    {
+      "filename": "08_tablet_stats_explorer.png",
+      "theme": "dark",
+      "eyebrow": "STATS EXPLORER",
+      "headline": "Explore the data behind it",
+      "subtitle": "Rank RAM configs, processors and SDK versions across the catalog.",
+      "slot": "tab_stats_explorer",
+      "crop_mode": "tablet"
+    }
+  ],
+  "feature_graphic_variants": [
+    {
+      "filename": "feature-graphic-single-tablet.png",
+      "layout": "single_tablet",
+      "eyebrow": "PHONE · FOLDABLE · TABLET",
+      "title": "Android Device Universe",
+      "subtitle": "Specs, stats and quizzes for 23K+ Android devices.",
+      "pills": ["OFFLINE", "FREE", "OPEN SOURCE"],
+      "slot": "tab_devices_list",
+      "crop_mode": "tablet"
+    },
+    {
+      "filename": "feature-graphic-three-phone-fan.png",
+      "layout": "three_phone_fan",
+      "eyebrow": "PHONE · FOLDABLE · TABLET",
+      "title": "Android Device Universe",
+      "subtitle": "Specs, stats and quizzes for 23K+ Android devices.",
+      "pills": ["OFFLINE", "FREE", "OPEN SOURCE"],
+      "slots": ["phone_quiz_hub", "phone_devices_list", "phone_stats_overview"],
+      "crop_mode": "phone"
+    },
+    {
+      "filename": "feature-graphic-two-phone-staggered.png",
+      "layout": "two_phone_staggered",
+      "eyebrow": "PHONE · FOLDABLE · TABLET",
+      "title": "Android Device Universe",
+      "subtitle": "Specs, stats and quizzes for 23K+ Android devices.",
+      "pills": ["OFFLINE", "FREE", "OPEN SOURCE"],
+      "slots": ["phone_device_details", "phone_devices_list"],
+      "crop_mode": "phone"
+    },
+    {
+      "filename": "feature-graphic-centered-spotlight.png",
+      "layout": "centered_spotlight",
+      "eyebrow": "PHONE · FOLDABLE · TABLET",
+      "title": "Android Device Universe",
+      "subtitle": "Specs, stats and quizzes for 23K+ Android devices.",
+      "pills": ["OFFLINE", "FREE", "OPEN SOURCE"]
+    }
+  ]
+}
