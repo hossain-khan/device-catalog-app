@@ -1,7 +1,7 @@
 {
   "version": "v2.3.0",
   "app_name": "Android Device Universe",
-  "app_icon": "app/src/main/ic_launcher-playstore.png",
+  "app_icon": "project-resources/app-icon/catalog-icon-vibrant.svg",
   "output_dir": "project-resources/google-play/generated/v2.3.0",
   "brand": {
     "accent": "#10B981",

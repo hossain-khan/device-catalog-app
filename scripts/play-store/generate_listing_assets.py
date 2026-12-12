@@ -325,7 +325,7 @@ def build_phone_hero_html(
 }}
 .left-copy {{ position: absolute; left: 88px; top: 112px; width: 904px; }}
 .brand-row {{ display: flex; align-items: center; gap: 24px; margin-bottom: 44px; }}
-.app-icon {{ width: 92px; height: 92px; border-radius: 22px; box-shadow: 0 12px 30px rgba(0,0,0,0.35); }}
+.app-icon {{ width: 108px; height: 108px; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.45)); }}
 .left-headline {{ font-size: 90px; font-weight: 460; line-height: 1.03; letter-spacing: -0.03em; margin-bottom: 28px; }}
 .left-subtitle {{ font-size: 33px; font-weight: 380; line-height: 1.38; color: {theme['ink_sub']}; max-width: 820px; margin-bottom: 34px; }}
 .hero-pills {{ display: flex; gap: 14px; }}
@@ -444,7 +444,7 @@ def build_tablet_slide_html(
 }}
 .copy-col {{ width: 540px; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-start; }}
 .brand-row {{ display: flex; align-items: center; gap: 20px; margin-bottom: 34px; }}
-.app-icon {{ width: 74px; height: 74px; border-radius: 18px; box-shadow: 0 10px 24px rgba(0,0,0,0.32); }}
+.app-icon {{ width: 88px; height: 88px; filter: drop-shadow(0 10px 22px rgba(0,0,0,0.40)); }}
 .eyebrow {{ font-size: 19px; padding: 9px 18px; }}
 .headline {{ font-size: 64px; font-weight: 450; line-height: 1.06; letter-spacing: -0.028em; margin-bottom: 26px; }}
 .subtitle {{ font-size: 28px; font-weight: 380; line-height: 1.42; color: {theme['ink_sub']}; }}
@@ -503,7 +503,7 @@ def build_foldable_slide_html(
 }}
 .copy-col {{ width: 760px; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-start; }}
 .brand-row {{ display: flex; align-items: center; gap: 20px; margin-bottom: 34px; }}
-.app-icon {{ width: 80px; height: 80px; border-radius: 20px; box-shadow: 0 10px 24px rgba(0,0,0,0.32); }}
+.app-icon {{ width: 96px; height: 96px; filter: drop-shadow(0 10px 22px rgba(0,0,0,0.40)); }}
 .eyebrow {{ font-size: 20px; padding: 10px 20px; }}
 .headline {{ font-size: 76px; font-weight: 460; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 28px; }}
 .subtitle {{ font-size: 31px; font-weight: 380; line-height: 1.42; color: {theme['ink_sub']}; max-width: 700px; }}
@@ -609,14 +609,14 @@ def build_feature_graphic_html(
   z-index: 5;
 }}
 .app-icon {{
-  width: 76px; height: 76px; border-radius: 19px;
-  box-shadow: 0 14px 36px rgba(0,0,0,0.48), 0 0 0 1.5px rgba(255,255,255,0.16);
-  margin-bottom: 16px;
+  width: 124px; height: 124px;
+  filter: drop-shadow(0 16px 32px rgba(0,0,0,0.55));
+  margin-bottom: 10px;
 }}
-.eyebrow {{ font-size: 11px; padding: 5px 12px; gap: 6px; letter-spacing: 0.1em; margin-bottom: 12px; }}
+.eyebrow {{ font-size: 11px; padding: 5px 12px; gap: 6px; letter-spacing: 0.1em; margin-bottom: 10px; }}
 .eyebrow-dot {{ width: 5px; height: 5px; }}
-.title {{ font-size: 52px; font-weight: 500; line-height: 1.04; letter-spacing: -0.028em; margin-bottom: 10px; }}
-.subtitle {{ font-size: 19px; font-weight: 380; line-height: 1.35; color: {theme['ink_sub']}; max-width: 580px; margin-bottom: 18px; }}
+.title {{ font-size: 50px; font-weight: 500; line-height: 1.04; letter-spacing: -0.028em; margin-bottom: 8px; }}
+.subtitle {{ font-size: 18px; font-weight: 380; line-height: 1.35; color: {theme['ink_sub']}; max-width: 580px; margin-bottom: 14px; }}
 .pills {{ display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }}
 .fg-pill {{
   padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,0.08);
@@ -794,7 +794,7 @@ def build_feature_graphic_html(
 /* Keep brand logo, title, slogan & pills strictly inside Google Play's 15% safe zone (x>=154, y=76..424) */
 .left {{ position: absolute; left: 166px; top: 50%; transform: translateY(-50%); width: 356px; z-index: 5; }}
 .brand {{ display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }}
-.app-icon {{ width: 52px; height: 52px; border-radius: 13px; box-shadow: 0 8px 18px rgba(0,0,0,0.38); }}
+.app-icon {{ width: 64px; height: 64px; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.45)); }}
 .eyebrow {{ font-size: 11px; padding: 5px 12px; gap: 6px; letter-spacing: 0.1em; }}
 .eyebrow-dot {{ width: 5px; height: 5px; }}
 .title {{ font-size: 46px; font-weight: 480; line-height: 1.05; letter-spacing: -0.025em; margin-bottom: 12px; }}
