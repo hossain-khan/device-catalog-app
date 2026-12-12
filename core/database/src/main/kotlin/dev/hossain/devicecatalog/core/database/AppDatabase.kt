@@ -46,11 +46,11 @@ import androidx.room.RoomDatabase
     // https://developer.android.com/training/data-storage/room/migrating-db-versions
     // https://github.com/hossain-khan/android-weather-alert/issues/272#issuecomment-2629512823
     // https://medium.com/androiddevelopers/room-auto-migrations-d5370b0ca6eb
+    // Omit 4->5 and 5->6 so fallbackToDestructiveMigration recreates DB from updated devices.db asset.
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
         AutoMigration(from = 3, to = 4),
-        AutoMigration(from = 5, to = 6),
     ],
 )
 abstract class AppDatabase : RoomDatabase() {
