@@ -1,0 +1,244 @@
+{
+  "version": "v2.10.0",
+  "app_name": "Android Device Universe",
+  "app_icon": "project-resources/app-icon/catalog-icon-vibrant.svg",
+  "output_dir": "project-resources/google-play/generated/v2.10.0",
+  "brand": {
+    "accent": "#10B981",
+    "font_family": "Inter",
+    "font_woff2": "",
+    "google_fonts_css": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
+    "enable_grain": true
+  },
+  "themes": {
+    "dark": {
+      "bg": "#090D16",
+      "bg_accent": "radial-gradient(circle at 82% 18%, rgba(16, 185, 129, 0.20), transparent 55%), radial-gradient(circle at 10% 90%, rgba(96, 165, 250, 0.10), transparent 50%)",
+      "ink": "#F8FAFC",
+      "ink_sub": "rgba(248, 250, 252, 0.74)",
+      "eyebrow_bg": "rgba(16, 185, 129, 0.16)",
+      "eyebrow_ink": "#34D399",
+      "eyebrow_border": "rgba(16, 185, 129, 0.40)",
+      "grain_opacity": "0.045",
+      "bezel_shadow": "0 40px 90px rgba(0, 0, 0, 0.62), 0 12px 28px rgba(0, 0, 0, 0.45)"
+    },
+    "light": {
+      "bg": "#F1F5F9",
+      "bg_accent": "radial-gradient(circle at 85% 12%, rgba(16, 185, 129, 0.12), transparent 48%)",
+      "ink": "#0F172A",
+      "ink_sub": "rgba(15, 23, 42, 0.70)",
+      "eyebrow_bg": "rgba(5, 150, 105, 0.10)",
+      "eyebrow_ink": "#047857",
+      "eyebrow_border": "rgba(5, 150, 105, 0.30)",
+      "grain_opacity": "0.035",
+      "bezel_shadow": "0 36px 80px rgba(15, 23, 42, 0.26), 0 10px 24px rgba(15, 23, 42, 0.14)"
+    },
+    "accent_1": {
+      "bg": "#BFE3D3",
+      "bg_accent": "radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.36), transparent 52%)",
+      "ink": "#0F172A",
+      "ink_sub": "rgba(15, 23, 42, 0.76)",
+      "eyebrow_bg": "rgba(15, 23, 42, 0.08)",
+      "eyebrow_ink": "#064E3B",
+      "eyebrow_border": "rgba(15, 23, 42, 0.18)",
+      "grain_opacity": "0.04",
+      "bezel_shadow": "0 36px 80px rgba(15, 23, 42, 0.30), 0 10px 24px rgba(15, 23, 42, 0.16)"
+    },
+    "accent_2": {
+      "bg": "#C6D4EA",
+      "bg_accent": "radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.36), transparent 50%)",
+      "ink": "#0F172A",
+      "ink_sub": "rgba(15, 23, 42, 0.76)",
+      "eyebrow_bg": "rgba(15, 23, 42, 0.08)",
+      "eyebrow_ink": "#1E40AF",
+      "eyebrow_border": "rgba(15, 23, 42, 0.18)",
+      "grain_opacity": "0.04",
+      "bezel_shadow": "0 36px 80px rgba(15, 23, 42, 0.30), 0 10px 24px rgba(15, 23, 42, 0.16)"
+    },
+    "accent_3": {
+      "bg": "#D6CFEE",
+      "bg_accent": "radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.34), transparent 50%)",
+      "ink": "#0F172A",
+      "ink_sub": "rgba(15, 23, 42, 0.76)",
+      "eyebrow_bg": "rgba(15, 23, 42, 0.08)",
+      "eyebrow_ink": "#5B21B6",
+      "eyebrow_border": "rgba(15, 23, 42, 0.18)",
+      "grain_opacity": "0.04",
+      "bezel_shadow": "0 36px 80px rgba(15, 23, 42, 0.30), 0 10px 24px rgba(15, 23, 42, 0.16)"
+    }
+  },
+  "crop": {
+    "phone": { "top": 0.053, "bottom": 0.022 },
+    "tablet": { "top": 0.032, "bottom": 0.032 },
+    "tablet_fullscreen": { "top": 0.0, "bottom": 0.0 }
+  },
+  "screenshots": {
+    "phone_onboarding": "project-resources/screenshots/pixel-10proxl-v2.10.0/00_onboarding.png",
+    "phone_devices_list": "project-resources/screenshots/pixel-10proxl-v2.10.0/01_devices_list.png",
+    "phone_devices_clean": "project-resources/screenshots/pixel-10proxl-v2.10.0/02_devices_list_clean.png",
+    "phone_device_details": "project-resources/screenshots/pixel-10proxl-v2.10.0/03_device_details_collapsed.png",
+    "phone_device_details_expanded": "project-resources/screenshots/pixel-10proxl-v2.10.0/04_device_details_expanded.png",
+    "phone_quiz_hub": "project-resources/screenshots/pixel-10proxl-v2.10.0/05_quiz_hub.png",
+    "phone_quiz_hub_solved": "project-resources/screenshots/pixel-10proxl-v2.10.0/08_quiz_hub_solved.png",
+    "phone_stats_overview": "project-resources/screenshots/pixel-10proxl-v2.10.0/06_stats_overview.png",
+    "phone_about_app": "project-resources/screenshots/pixel-10proxl-v2.10.0/07_about_app.png",
+    "phone_spec_master": "project-resources/screenshots/pixel-10proxl-v2.10.0/09_spec_master.png",
+
+    "tab_devices_list": "project-resources/screenshots/tablet-10in-v2.10.0/01_devices_list.png",
+    "tab_devices_clean": "project-resources/screenshots/tablet-10in-v2.10.0/02_devices_list_clean.png",
+    "tab_device_details": "project-resources/screenshots/tablet-10in-v2.10.0/03_device_details_collapsed.png",
+    "tab_quiz_hub": "project-resources/screenshots/tablet-10in-v2.10.0/04_quiz_hub.png",
+    "tab_stats_overview": "project-resources/screenshots/tablet-10in-v2.10.0/05_stats_overview.png",
+    "tab_about_app": "project-resources/screenshots/tablet-10in-v2.10.0/06_about_app.png"
+  },
+  "phone_hero": {
+    "layout": "phone_panoramic",
+    "theme": "dark",
+    "eyebrow": "GOOGLE PLAY CSV CATALOG",
+    "headline": "24,408 Android devices, offline.",
+    "subtitle": "An instant, ad-free field guide for Android developers and hardware nerds.",
+    "right_eyebrow": "PERCENTILE INSIGHTS",
+    "right_headline": "See where every device ranks.",
+    "right_subtitle": "Compare RAM & SDK tiers, codenames, SoCs, ABIs and DPIs at a glance.",
+    "pills": ["OFFLINE", "FREE", "OPEN SOURCE"],
+    "primary_slot": "phone_devices_clean",
+    "secondary_slot": "phone_device_details"
+  },
+  "phone_slides": [
+    {
+      "filename": "03_play_catalog_source.png",
+      "theme": "light",
+      "eyebrow": "TRANSPARENT DATA",
+      "headline": "Straight from Play Console CSV",
+      "subtitle": "Know exactly what is included — and when the snapshot was built.",
+      "slot": "phone_devices_list"
+    },
+    {
+      "filename": "04_specs_explained.png",
+      "theme": "accent_1",
+      "eyebrow": "JARGON DECODED",
+      "headline": "Hardware specs with plain tips",
+      "subtitle": "Expand any section for concise SoC, GPU, ABI, DPI and SDK explanations.",
+      "slot": "phone_device_details_expanded"
+    },
+    {
+      "filename": "05_daily_codename.png",
+      "theme": "accent_2",
+      "eyebrow": "DAILY CODENAME",
+      "headline": "Keep your daily streak alive",
+      "subtitle": "A new Play Catalog codename puzzle every day, right inside Quiz Hub.",
+      "slot": "phone_quiz_hub_solved"
+    },
+    {
+      "filename": "06_spec_master.png",
+      "theme": "accent_3",
+      "eyebrow": "SPEC MASTER",
+      "headline": "Quiz yourself on real hardware",
+      "subtitle": "Guess GPUs, processors and RAM tiers from actual Android devices.",
+      "slot": "phone_spec_master"
+    },
+    {
+      "filename": "07_catalog_stats.png",
+      "theme": "light",
+      "eyebrow": "CATALOG TELEMETRY",
+      "headline": "See the whole ecosystem",
+      "subtitle": "24,408 devices, 2,650 OEMs and 7 form factors at a glance.",
+      "slot": "phone_stats_overview"
+    },
+    {
+      "filename": "08_about_snapshot.png",
+      "theme": "dark",
+      "eyebrow": "OPEN SOURCE",
+      "headline": "Transparent and offline",
+      "subtitle": "Inspect the snapshot date, parser version and GitHub source anytime.",
+      "slot": "phone_about_app"
+    }
+  ],
+  "tablet_slides": [
+    {
+      "filename": "01_tablet_hero.png",
+      "theme": "dark",
+      "eyebrow": "GOOGLE PLAY CSV CATALOG",
+      "headline": "24,408 Android devices, on the big screen.",
+      "subtitle": "An adaptive multi-column grid built for tablets and foldables.",
+      "slot": "tab_devices_clean",
+      "crop_mode": "tablet"
+    },
+    {
+      "filename": "02_tablet_details.png",
+      "theme": "light",
+      "eyebrow": "PERCENTILE INSIGHTS",
+      "headline": "Specs & rankings at a glance",
+      "subtitle": "RAM and SDK percentile pills above clean collapsible spec cards.",
+      "slot": "tab_device_details",
+      "crop_mode": "tablet"
+    },
+    {
+      "filename": "03_tablet_daily_codename.png",
+      "theme": "accent_1",
+      "eyebrow": "QUIZ HUB",
+      "headline": "Daily codename & 4 quiz modes",
+      "subtitle": "Build your streak across Codename Guess, Brand Challenge and Spec Master.",
+      "slot": "tab_quiz_hub",
+      "crop_mode": "tablet"
+    },
+    {
+      "filename": "04_tablet_stats.png",
+      "theme": "accent_2",
+      "eyebrow": "CATALOG TELEMETRY",
+      "headline": "The Android ecosystem at scale",
+      "subtitle": "24,408 devices, 2,650 OEMs and 7 form factors — fully offline.",
+      "slot": "tab_stats_overview",
+      "crop_mode": "tablet"
+    },
+    {
+      "filename": "05_tablet_about.png",
+      "theme": "dark",
+      "eyebrow": "OPEN SOURCE",
+      "headline": "Transparent snapshot metadata",
+      "subtitle": "Official Play CSV source, snapshot date and parser version inside.",
+      "slot": "tab_about_app",
+      "crop_mode": "tablet"
+    }
+  ],
+  "feature_graphic_variants": [
+    {
+      "filename": "feature-graphic-single-tablet.png",
+      "layout": "single_tablet",
+      "eyebrow": "GOOGLE PLAY CSV CATALOG",
+      "title": "Android Device Universe",
+      "subtitle": "Offline specs, percentiles & daily quizzes for 24K+ devices.",
+      "pills": ["OFFLINE", "FREE", "OPEN SOURCE"],
+      "slot": "tab_devices_clean",
+      "crop_mode": "tablet"
+    },
+    {
+      "filename": "feature-graphic-three-phone-fan.png",
+      "layout": "three_phone_fan",
+      "eyebrow": "GOOGLE PLAY CSV CATALOG",
+      "title": "Android Device Universe",
+      "subtitle": "Offline specs, percentiles & daily quizzes for 24K+ devices.",
+      "pills": ["OFFLINE", "FREE", "OPEN SOURCE"],
+      "slots": ["phone_quiz_hub_solved", "phone_devices_clean", "phone_stats_overview"],
+      "crop_mode": "phone"
+    },
+    {
+      "filename": "feature-graphic-two-phone-staggered.png",
+      "layout": "two_phone_staggered",
+      "eyebrow": "GOOGLE PLAY CSV CATALOG",
+      "title": "Android Device Universe",
+      "subtitle": "Offline specs, percentiles & daily quizzes for 24K+ devices.",
+      "pills": ["OFFLINE", "FREE", "OPEN SOURCE"],
+      "slots": ["phone_device_details", "phone_devices_clean"],
+      "crop_mode": "phone"
+    },
+    {
+      "filename": "feature-graphic-centered-spotlight.png",
+      "layout": "centered_spotlight",
+      "eyebrow": "GOOGLE PLAY CSV CATALOG",
+      "title": "Android Device Universe",
+      "subtitle": "Offline specs, percentiles & daily quizzes for 24K+ devices.",
+      "pills": ["OFFLINE", "FREE", "OPEN SOURCE"]
+    }
+  ]
+}
