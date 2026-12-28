@@ -79,6 +79,10 @@
     "tablet_fullscreen": {
       "top": 0.0,
       "bottom": 0.0
+    },
+    "foldable": {
+      "top": 0.068,
+      "bottom": 0.036
     }
   },
   "screenshots": {
@@ -97,7 +101,13 @@
     "tab_device_details": "project-resources/screenshots/tablet-10in-v2.10.0-dark/03_device_details_collapsed.png",
     "tab_quiz_hub": "project-resources/screenshots/tablet-10in-v2.10.0-dark/04_quiz_hub.png",
     "tab_stats_overview": "project-resources/screenshots/tablet-10in-v2.10.0-dark/05_stats_overview.png",
-    "tab_about_app": "project-resources/screenshots/tablet-10in-v2.10.0-dark/06_about_app.png"
+    "tab_about_app": "project-resources/screenshots/tablet-10in-v2.10.0-dark/06_about_app.png",
+    "fold_devices_list": "project-resources/screenshots/foldable-7.6-v2.10.0-dark/01_devices_list.png",
+    "fold_devices_clean": "project-resources/screenshots/foldable-7.6-v2.10.0-dark/02_devices_list_clean.png",
+    "fold_device_details": "project-resources/screenshots/foldable-7.6-v2.10.0-dark/03_device_details_collapsed.png",
+    "fold_quiz_hub": "project-resources/screenshots/foldable-7.6-v2.10.0-dark/04_quiz_hub.png",
+    "fold_stats_overview": "project-resources/screenshots/foldable-7.6-v2.10.0-dark/05_stats_overview.png",
+    "fold_about_app": "project-resources/screenshots/foldable-7.6-v2.10.0-dark/06_about_app.png"
   },
   "phone_hero": {
     "layout": "phone_panoramic",
@@ -274,6 +284,56 @@
         "FREE",
         "OPEN SOURCE"
       ]
+    }
+  ],
+  "foldable_slides": [
+    {
+      "filename": "01_foldable_hero.png",
+      "theme": "dark",
+      "eyebrow": "BUILT FOR FOLDABLES",
+      "headline": "Unfold 24,408 Android devices.",
+      "subtitle": "An adaptive two-column layout made for big inner displays.",
+      "slot": "fold_devices_clean"
+    },
+    {
+      "filename": "02_foldable_source.png",
+      "theme": "light",
+      "eyebrow": "GOOGLE PLAY CSV CATALOG",
+      "headline": "Transparent offline dataset",
+      "subtitle": "Shows codenames, SoC, RAM, SDK & DPI from the Play CSV.",
+      "slot": "fold_devices_list"
+    },
+    {
+      "filename": "03_foldable_details.png",
+      "theme": "accent_1",
+      "eyebrow": "PERCENTILE INSIGHTS",
+      "headline": "See where every device ranks",
+      "subtitle": "RAM and SDK percentile pills above clean collapsible specs.",
+      "slot": "fold_device_details"
+    },
+    {
+      "filename": "04_foldable_quiz_hub.png",
+      "theme": "accent_2",
+      "eyebrow": "DAILY CODENAME",
+      "headline": "Play while you learn",
+      "subtitle": "Daily codename streaks plus 4 interactive quiz modes.",
+      "slot": "fold_quiz_hub"
+    },
+    {
+      "filename": "05_foldable_stats.png",
+      "theme": "light",
+      "eyebrow": "CATALOG TELEMETRY",
+      "headline": "Ecosystem by the numbers",
+      "subtitle": "24,408 devices, 2,650 OEMs and 7 form factors offline.",
+      "slot": "fold_stats_overview"
+    },
+    {
+      "filename": "06_foldable_about.png",
+      "theme": "dark",
+      "eyebrow": "OPEN SOURCE",
+      "headline": "Transparent snapshot metadata",
+      "subtitle": "Snapshot date, parser version and source code inside.",
+      "slot": "fold_about_app"
     }
   ]
 }
