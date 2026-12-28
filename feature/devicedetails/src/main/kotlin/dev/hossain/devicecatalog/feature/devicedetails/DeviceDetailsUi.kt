@@ -625,41 +625,83 @@ private fun CatalogPercentilesRow(percentiles: DevicePercentiles) {
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         percentiles.ramPercentile?.let { pct ->
-            Surface(
-                color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f),
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                shape = RoundedCornerShape(8.dp),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-            ) {
-                Text(
-                    text = "More RAM than $pct% of catalog",
-                    style =
-                        MaterialTheme.typography.labelMedium
-                            .copy(fontWeight = FontWeight.Medium)
-                            .tabularNums,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                )
-            }
+            PercentileBadge(
+                percentile = pct,
+                metricLabel = "RAM",
+                midPrefix = "More RAM than",
+            )
         }
         percentiles.sdkPercentile?.let { pct ->
-            Surface(
-                color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f),
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                shape = RoundedCornerShape(8.dp),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-            ) {
-                Text(
-                    text = "Newer SDK than $pct% of catalog",
-                    style =
-                        MaterialTheme.typography.labelMedium
-                            .copy(fontWeight = FontWeight.Medium)
-                            .tabularNums,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                )
-            }
+            PercentileBadge(
+                percentile = pct,
+                metricLabel = "SDK",
+                midPrefix = "Newer SDK than",
+            )
         }
     }
 }
+
+@Composable
+private fun PercentileBadge(
+    percentile: Int,
+    metricLabel: String,
+    midPrefix: String,
+) {
+    val (label, containerColor, contentColor, borderColor) =
+        when {
+            percentile >= 70 -> {
+                val top = maxOf(1, 100 - percentile)
+                PercentileBadgeStyle(
+                    text = "Top $top% $metricLabel",
+                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    borderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
+                )
+            }
+
+            percentile < 30 -> {
+                val bottom = maxOf(1, percentile)
+                PercentileBadgeStyle(
+                    text = "Bottom $bottom% $metricLabel",
+                    containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.65f),
+                    contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                    borderColor = MaterialTheme.colorScheme.error.copy(alpha = 0.3f),
+                )
+            }
+
+            else -> {
+                PercentileBadgeStyle(
+                    text = "$midPrefix $percentile%",
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f),
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    borderColor = MaterialTheme.colorScheme.outlineVariant,
+                )
+            }
+        }
+
+    Surface(
+        color = containerColor,
+        contentColor = contentColor,
+        shape = RoundedCornerShape(8.dp),
+        border = BorderStroke(1.dp, borderColor),
+    ) {
+        Text(
+            text = label,
+            style =
+                MaterialTheme.typography.labelMedium
+                    .copy(fontWeight = FontWeight.Medium)
+                    .tabularNums,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+        )
+    }
+}
+
+private data class PercentileBadgeStyle(
+    val text: String,
+    val containerColor: androidx.compose.ui.graphics.Color,
+    val contentColor: androidx.compose.ui.graphics.Color,
+    val borderColor: androidx.compose.ui.graphics.Color,
+)
 
 private fun androidReleaseNameForApi(api: Int): String =
     when (api) {
