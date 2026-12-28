@@ -5,6 +5,7 @@ import com.slack.circuit.runtime.CircuitUiState
 import com.slack.circuit.runtime.screen.Screen
 import com.slack.circuit.serialization.CircuitSerializable
 import dev.hossain.android.catalogparser.models.AndroidDevice
+import dev.hossain.devicecatalog.core.data.DevicePercentiles
 import dev.zacsweers.metro.AppScope
 
 @CircuitSerializable(AppScope::class)
@@ -13,6 +14,7 @@ data class DeviceDetailsScreen(
 ) : Screen {
     data class State(
         val device: AndroidDevice? = null,
+        val percentiles: DevicePercentiles? = null,
         val isLoading: Boolean = false,
         val errorMessage: String? = null,
         val eventSink: (Event) -> Unit,

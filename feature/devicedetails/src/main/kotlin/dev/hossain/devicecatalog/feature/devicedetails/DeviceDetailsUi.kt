@@ -78,6 +78,7 @@ import com.slack.circuit.codegen.annotations.CircuitInject
 import dev.hossain.android.catalogparser.models.AndroidDevice
 import dev.hossain.android.catalogparser.models.FormFactor
 import dev.hossain.devicecatalog.core.common.RamFormatter
+import dev.hossain.devicecatalog.core.data.DevicePercentiles
 import dev.hossain.devicecatalog.core.designsystem.icon.DeviceCatalogIcons
 import dev.hossain.devicecatalog.core.designsystem.theme.DeviceCatalogAppTheme
 import dev.hossain.devicecatalog.core.designsystem.theme.deviceTypeColors
@@ -161,6 +162,7 @@ fun DeviceDetailsUi(
             state.device != null -> {
                 DeviceDetailsContent(
                     device = state.device,
+                    percentiles = state.percentiles,
                     snackbarHostState = snackbarHostState,
                     modifier = Modifier.padding(innerPadding),
                 )
@@ -274,6 +276,7 @@ private fun ErrorContent(
 @Composable
 private fun DeviceDetailsContent(
     device: AndroidDevice,
+    percentiles: DevicePercentiles?,
     snackbarHostState: SnackbarHostState,
     modifier: Modifier = Modifier,
 ) {
@@ -290,6 +293,11 @@ private fun DeviceDetailsContent(
 
         // 4-Tile At-a-Glance Telemetry Bento Grid
         KeySpecsBentoGrid(device = device)
+
+        // Catalog percentile comparison pills (when available)
+        if (percentiles != null) {
+            CatalogPercentilesRow(percentiles = percentiles)
+        }
 
         // Basic device information (Collapsed by default)
         BasicInfoCard(device = device, snackbarHostState = snackbarHostState)
@@ -605,6 +613,50 @@ private fun TelemetryBentoTile(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CatalogPercentilesRow(percentiles: DevicePercentiles) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        percentiles.ramPercentile?.let { pct ->
+            Surface(
+                color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f),
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                shape = RoundedCornerShape(8.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            ) {
+                Text(
+                    text = "More RAM than $pct% of catalog",
+                    style =
+                        MaterialTheme.typography.labelMedium
+                            .copy(fontWeight = FontWeight.Medium)
+                            .tabularNums,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                )
+            }
+        }
+        percentiles.sdkPercentile?.let { pct ->
+            Surface(
+                color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f),
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                shape = RoundedCornerShape(8.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            ) {
+                Text(
+                    text = "Newer SDK than $pct% of catalog",
+                    style =
+                        MaterialTheme.typography.labelMedium
+                            .copy(fontWeight = FontWeight.Medium)
+                            .tabularNums,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                )
+            }
         }
     }
 }

@@ -14,6 +14,7 @@ import com.slack.circuitx.android.IntentScreen
 import dev.hossain.android.catalogparser.models.AndroidDevice
 import dev.hossain.devicecatalog.core.common.RamFormatter
 import dev.hossain.devicecatalog.core.data.AndroidDeviceRepository
+import dev.hossain.devicecatalog.core.data.DevicePercentiles
 import dev.hossain.devicecatalog.feature.devicecomparison.DeviceComparisonScreen
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Assisted
@@ -40,10 +41,12 @@ class DeviceDetailsPresenter(
             value = loadDevice(screen.deviceId)
         }
 
-        val loadedDevice = (loadState as? DeviceLoadState.Loaded)?.device
+        val loaded = loadState as? DeviceLoadState.Loaded
+        val loadedDevice = loaded?.device
 
         return DeviceDetailsScreen.State(
             device = loadedDevice,
+            percentiles = loaded?.percentiles,
             isLoading = loadState is DeviceLoadState.Loading,
             errorMessage = (loadState as? DeviceLoadState.Error)?.message,
             eventSink = { event ->
@@ -89,7 +92,16 @@ class DeviceDetailsPresenter(
                 Timber.i(
                     "Successfully loaded device: ${loadedDevice.androidDevice.manufacturer} ${loadedDevice.androidDevice.modelName}",
                 )
-                DeviceLoadState.Loaded(loadedDevice.androidDevice)
+                val percentiles =
+                    try {
+                        deviceRepository.getDevicePercentiles(deviceId)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        Timber.w(e, "Failed to compute percentiles for device ID: $deviceId")
+                        null
+                    }
+                DeviceLoadState.Loaded(loadedDevice.androidDevice, percentiles)
             } else {
                 Timber.w("Device not found with ID: $deviceId")
                 DeviceLoadState.Error("Device not found")
@@ -106,6 +118,7 @@ class DeviceDetailsPresenter(
 
         data class Loaded(
             val device: AndroidDevice,
+            val percentiles: DevicePercentiles? = null,
         ) : DeviceLoadState
 
         data class Error(

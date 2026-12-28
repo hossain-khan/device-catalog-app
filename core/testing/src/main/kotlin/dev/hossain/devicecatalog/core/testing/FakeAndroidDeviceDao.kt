@@ -86,7 +86,17 @@ class FakeAndroidDeviceDao : AndroidDeviceDao {
     override suspend fun getDeviceById(deviceId: Long): AndroidDeviceEntity? {
         return devicesFlow.value.find { it.device.id == deviceId }?.device
     }
-    
+
+    override suspend fun getCountWithRam(): Int = devicesFlow.value.count { it.device.ramMaxMb > 0 }
+
+    override suspend fun getCountWithLessRam(ramMaxMb: Int): Int =
+        devicesFlow.value.count { it.device.ramMaxMb > 0 && it.device.ramMaxMb < ramMaxMb }
+
+    override suspend fun getCountWithSdk(): Int = devicesFlow.value.count { it.device.maxSdk > 0 }
+
+    override suspend fun getCountWithLowerSdk(maxSdk: Int): Int =
+        devicesFlow.value.count { it.device.maxSdk > 0 && it.device.maxSdk < maxSdk }
+
     override suspend fun deleteDevice(deviceId: Long) {
         devicesFlow.value = devicesFlow.value.filter { it.device.id != deviceId }
     }

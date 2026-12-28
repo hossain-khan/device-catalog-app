@@ -153,6 +153,44 @@ class AndroidDeviceRepository
         }
 
         /**
+         * Computes how a device's max RAM and target SDK compare against the rest of the catalog.
+         * Returns `null` if the device is not found or lacks numeric RAM/SDK metadata.
+         */
+        suspend fun getDevicePercentiles(deviceId: Long): DevicePercentiles? {
+            val entity = deviceDao.getDeviceById(deviceId) ?: return null
+            val ramPercentile =
+                if (entity.ramMaxMb > 0) {
+                    val total = deviceDao.getCountWithRam()
+                    if (total > 0) {
+                        ((deviceDao.getCountWithLessRam(entity.ramMaxMb).toFloat() / total) * 100f).toInt()
+                    } else {
+                        null
+                    }
+                } else {
+                    null
+                }
+            val sdkPercentile =
+                if (entity.maxSdk > 0) {
+                    val total = deviceDao.getCountWithSdk()
+                    if (total > 0) {
+                        ((deviceDao.getCountWithLowerSdk(entity.maxSdk).toFloat() / total) * 100f).toInt()
+                    } else {
+                        null
+                    }
+                } else {
+                    null
+                }
+            return if (ramPercentile != null || sdkPercentile != null) {
+                DevicePercentiles(
+                    ramPercentile = ramPercentile,
+                    sdkPercentile = sdkPercentile,
+                )
+            } else {
+                null
+            }
+        }
+
+        /**
          * Search devices by manufacturer or model name.
          */
         fun searchDevices(query: String): Flow<List<DeviceInfo>> {
@@ -778,3 +816,11 @@ data class OpenGlCount(
      */
     fun percentage(totalDevices: Int): Float = if (totalDevices > 0) (count.toFloat() / totalDevices) * 100f else 0f
 }
+
+/**
+ * Percentage of catalog devices strictly below this device's max RAM / max SDK.
+ */
+data class DevicePercentiles(
+    val ramPercentile: Int? = null,
+    val sdkPercentile: Int? = null,
+)

@@ -32,6 +32,7 @@ data object DevicesScreen : Screen {
         val activeFilters: FilterState = FilterState(),
         val availableManufacturers: List<String> = emptyList(),
         val showFilterSheet: Boolean = false,
+        val currentDevice: DeviceInfo? = null,
         val eventSink: (Event) -> Unit,
     ) : CircuitUiState
 
@@ -61,6 +62,8 @@ data object DevicesScreen : Screen {
         ) : Event()
 
         data object ClearFilters : Event()
+
+        data object SurpriseMeClicked : Event()
     }
 
     /**

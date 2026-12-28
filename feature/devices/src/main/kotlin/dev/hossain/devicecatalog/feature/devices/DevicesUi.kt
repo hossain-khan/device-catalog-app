@@ -2,6 +2,7 @@ package dev.hossain.devicecatalog.feature.devices
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,8 +22,11 @@ import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Casino
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -86,6 +90,60 @@ import java.util.Locale
  * Creates a unique key for a device by combining multiple fields to avoid duplicate keys.
  * Uses manufacturer, device name, and model name to ensure uniqueness.
  */
+@Composable
+private fun YourDeviceCard(
+    deviceInfo: DeviceInfo,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val device = deviceInfo.androidDevice
+    Surface(
+        modifier = modifier.clickable(onClick = onClick),
+        shape = RoundedCornerShape(10.dp),
+        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
+    ) {
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Icon(
+                imageVector = Icons.Default.Smartphone,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(20.dp),
+            )
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(
+                    text = "YOUR DEVICE IN THE CATALOG",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Text(
+                    text = "${device.modelName} (${device.device})",
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+            }
+            Icon(
+                imageVector = Icons.Default.ChevronRight,
+                contentDescription = "Open your device details",
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(20.dp),
+            )
+        }
+    }
+}
+
 @Composable
 private fun CatalogProvenanceBanner(
     onDismiss: () -> Unit,
@@ -226,6 +284,18 @@ fun DevicesUi(
                     subtitle = subtitle,
                     icon = DeviceCatalogIcons.Android,
                     scrollBehavior = scrollBehavior,
+                    actions = {
+                        if (state.searchResultCount > 0 || state.devices.isNotEmpty()) {
+                            IconButton(
+                                onClick = { state.eventSink(DevicesScreen.Event.SurpriseMeClicked) },
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Casino,
+                                    contentDescription = "Surprise me with a random device",
+                                )
+                            }
+                        }
+                    },
                 )
             }
         },
@@ -317,6 +387,19 @@ fun DevicesUi(
                             OnboardingManager.dismissCatalogBanner(context)
                         }
                     },
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 4.dp),
+                )
+            }
+
+            // "Your Device" match card (when the running device is found in the catalog)
+            val currentDevice = state.currentDevice
+            if (currentDevice != null && !isSearchExpanded && state.searchQuery.isBlank() && !state.activeFilters.hasActiveFilters()) {
+                YourDeviceCard(
+                    deviceInfo = currentDevice,
+                    onClick = { state.eventSink(DevicesScreen.Event.DeviceClicked(currentDevice)) },
                     modifier =
                         Modifier
                             .fillMaxWidth()
