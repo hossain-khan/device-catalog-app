@@ -24,6 +24,18 @@ interface AndroidDeviceDao {
     @Query("SELECT * FROM device WHERE _id = :deviceId")
     suspend fun getDeviceById(deviceId: Long): AndroidDeviceEntity?
 
+    @Query("SELECT COUNT(*) FROM device WHERE ram_max_mb > 0")
+    suspend fun getCountWithRam(): Int
+
+    @Query("SELECT COUNT(*) FROM device WHERE ram_max_mb > 0 AND ram_max_mb < :ramMaxMb")
+    suspend fun getCountWithLessRam(ramMaxMb: Int): Int
+
+    @Query("SELECT COUNT(*) FROM device WHERE max_sdk > 0")
+    suspend fun getCountWithSdk(): Int
+
+    @Query("SELECT COUNT(*) FROM device WHERE max_sdk > 0 AND max_sdk < :maxSdk")
+    suspend fun getCountWithLowerSdk(maxSdk: Int): Int
+
     @Query("DELETE FROM device WHERE _id = :deviceId")
     suspend fun deleteDevice(deviceId: Long)
 

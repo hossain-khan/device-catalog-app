@@ -1,5 +1,6 @@
 package dev.hossain.devicecatalog.feature.devices
 
+import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -109,6 +110,16 @@ class DevicesPresenter(
                 filtered
             }
 
+        // Match the user's current device in the catalog by codename/manufacturer/model
+        val currentDevice =
+            remember(allDevices) {
+                if (allDevices.isEmpty()) {
+                    null
+                } else {
+                    findCurrentDevice(allDevices)
+                }
+            }
+
         // Calculate available manufacturers for filter UI (sorted by device count, descending)
         // Performance: Only recalculate when allDevices changes
         val availableManufacturers =
@@ -185,6 +196,7 @@ class DevicesPresenter(
             activeFilters = activeFilters,
             availableManufacturers = availableManufacturers,
             showFilterSheet = showFilterSheet,
+            currentDevice = currentDevice,
             eventSink = { event ->
                 when (event) {
                     is DevicesScreen.Event.DeviceClicked -> {
@@ -248,6 +260,15 @@ class DevicesPresenter(
                         Timber.d("Clearing filters")
                         activeFilters = DevicesScreen.FilterState()
                     }
+
+                    DevicesScreen.Event.SurpriseMeClicked -> {
+                        val pool = if (filteredDevices.isNotEmpty()) filteredDevices else allDevices
+                        if (pool.isNotEmpty()) {
+                            val randomDevice = pool.random()
+                            Timber.d("Surprise Me selected: ${randomDevice.androidDevice.modelName} (${randomDevice.id})")
+                            navigator.goTo(DeviceDetailsScreen(deviceId = randomDevice.id))
+                        }
+                    }
                 }
             },
         )
@@ -268,6 +289,14 @@ class DevicesPresenter(
             matchesFilters(deviceInfo, filters)
         }
     }
+
+    private fun findCurrentDevice(devices: List<DeviceInfo>): DeviceInfo? =
+        findMatchingDevice(
+            devices = devices,
+            deviceCodename = Build.DEVICE.orEmpty(),
+            manufacturer = Build.MANUFACTURER.orEmpty(),
+            model = Build.MODEL.orEmpty(),
+        )
 
     /**
      * Checks if a device matches the given filters.
@@ -413,4 +442,39 @@ class DevicesPresenter(
     fun interface Factory {
         fun create(navigator: Navigator): DevicesPresenter
     }
+}
+
+/**
+ * Matches the running Android device against the catalog list using codename, manufacturer, and model.
+ * Prefers an exact codename + manufacturer match, then codename-only, then model name.
+ */
+internal fun findMatchingDevice(
+    devices: List<DeviceInfo>,
+    deviceCodename: String,
+    manufacturer: String,
+    model: String,
+): DeviceInfo? {
+    val codename = deviceCodename.trim()
+    val mfr = manufacturer.trim()
+    val modelName = model.trim()
+    if (codename.isNotEmpty() && mfr.isNotEmpty()) {
+        devices
+            .firstOrNull {
+                it.androidDevice.device.equals(codename, ignoreCase = true) &&
+                    it.androidDevice.manufacturer.equals(mfr, ignoreCase = true)
+            }?.let { return it }
+    }
+    if (codename.isNotEmpty()) {
+        devices
+            .firstOrNull {
+                it.androidDevice.device.equals(codename, ignoreCase = true)
+            }?.let { return it }
+    }
+    if (modelName.isNotEmpty()) {
+        devices
+            .firstOrNull {
+                it.androidDevice.modelName.equals(modelName, ignoreCase = true)
+            }?.let { return it }
+    }
+    return null
 }
