@@ -26,6 +26,10 @@ object OnboardingManager {
     // Preference key for onboarding completion status
     private val ONBOARDING_COMPLETED_KEY = booleanPreferencesKey(PreferenceKeys.ONBOARDING_COMPLETED)
 
+    // Preference key for catalog provenance banner dismissal on the Devices screen
+    private val CATALOG_PROVENANCE_BANNER_DISMISSED_KEY =
+        booleanPreferencesKey(PreferenceKeys.CATALOG_PROVENANCE_BANNER_DISMISSED)
+
     /**
      * Returns a Flow that emits the onboarding completion status.
      * Use this for reactive updates in Composables.
@@ -71,6 +75,23 @@ object OnboardingManager {
     suspend fun resetOnboarding(context: Context) {
         context.dataStore.edit { preferences ->
             preferences[ONBOARDING_COMPLETED_KEY] = false
+        }
+    }
+
+    /**
+     * Returns a Flow that emits whether the user dismissed the catalog provenance banner.
+     */
+    fun catalogBannerDismissedFlow(context: Context): Flow<Boolean> =
+        context.dataStore.data.map { preferences ->
+            preferences[CATALOG_PROVENANCE_BANNER_DISMISSED_KEY] ?: false
+        }
+
+    /**
+     * Marks the catalog provenance banner on the Devices screen as dismissed.
+     */
+    suspend fun dismissCatalogBanner(context: Context) {
+        context.dataStore.edit { preferences ->
+            preferences[CATALOG_PROVENANCE_BANNER_DISMISSED_KEY] = true
         }
     }
 }

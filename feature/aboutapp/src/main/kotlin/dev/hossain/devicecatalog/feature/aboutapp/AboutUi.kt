@@ -68,8 +68,8 @@ fun AboutUi(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             DeviceCatalogTabTopBar(
-                title = "About Console",
-                subtitle = "v${state.appVersion} · Open-source catalog",
+                title = "About",
+                subtitle = "v${state.appVersion} · Offline Play Catalog",
                 icon = DeviceCatalogIcons.Info,
                 scrollBehavior = scrollBehavior,
                 actions = {
@@ -140,7 +140,7 @@ fun AboutUi(
                                 verticalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
                                 Text(
-                                    text = "DEVELOPER PRECISION CONSOLE",
+                                    text = "PLAY CATALOG FIELD GUIDE",
                                     style =
                                         MaterialTheme.typography.labelSmall.copy(
                                             letterSpacing = 0.8.sp,
@@ -184,8 +184,9 @@ fun AboutUi(
 
                         Text(
                             text =
-                                "High-density hardware telemetry browser and analytics console for inspecting " +
-                                    "SDK/API levels, RAM tiers, SoCs, ABIs, and screen densities across the official Google Play Device Catalog.",
+                                "An offline field guide to the official Google Play Supported Devices CSV catalog — " +
+                                    "built for Android developers and hardware nerds to browse codenames, SDK/API levels, " +
+                                    "RAM tiers, SoCs, ABIs, and screen densities. Retail prices, camera specs, and battery sizes are not included in the Play CSV.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
