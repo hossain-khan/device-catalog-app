@@ -31,20 +31,4 @@
             <extra android:name="destination" android:value="statistics" />
         </intent>
     </shortcut>
-
-    <!-- Bookmarks Shortcut -->
-    <shortcut
-        android:shortcutId="view_bookmarks"
-        android:enabled="true"
-        android:icon="@drawable/ic_bookmark"
-        android:shortcutShortLabel="@string/shortcut_bookmarks_short"
-        android:shortcutLongLabel="@string/shortcut_bookmarks_long"
-        android:shortcutDisabledMessage="@string/shortcut_disabled">
-        <intent
-            android:action="android.intent.action.VIEW"
-            android:targetPackage="dev.hossain.devicecatalog"
-            android:targetClass="dev.hossain.devicecatalog.MainActivity">
-            <extra android:name="destination" android:value="bookmarks" />
-        </intent>
-    </shortcut>
 </shortcuts>

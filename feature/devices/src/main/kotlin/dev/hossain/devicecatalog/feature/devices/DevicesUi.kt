@@ -1,13 +1,16 @@
 package dev.hossain.devicecatalog.feature.devices
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.layout.LazyLayoutCacheWindow
@@ -16,6 +19,10 @@ import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -26,22 +33,27 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.paging.LoadState
@@ -50,6 +62,7 @@ import androidx.paging.compose.itemKey
 import com.slack.circuit.codegen.annotations.CircuitInject
 import dev.hossain.android.catalogparser.models.AndroidDevice
 import dev.hossain.android.catalogparser.models.FormFactor
+import dev.hossain.devicecatalog.core.common.OnboardingManager
 import dev.hossain.devicecatalog.core.designsystem.component.DeviceCatalogTabTopBar
 import dev.hossain.devicecatalog.core.designsystem.icon.DeviceCatalogIcons
 import dev.hossain.devicecatalog.core.designsystem.theme.DeviceCatalogAppTheme
@@ -64,6 +77,7 @@ import dev.hossain.devicecatalog.feature.devices.components.FilterBottomSheet
 import dev.hossain.devicecatalog.feature.devices.components.FilterType
 import dev.hossain.devicecatalog.feature.devices.components.rememberDeviceListLayoutConfig
 import dev.zacsweers.metro.AppScope
+import kotlinx.coroutines.launch
 import timber.log.Timber
 import java.text.NumberFormat
 import java.util.Locale
@@ -72,6 +86,62 @@ import java.util.Locale
  * Creates a unique key for a device by combining multiple fields to avoid duplicate keys.
  * Uses manufacturer, device name, and model name to ensure uniqueness.
  */
+@Composable
+private fun CatalogProvenanceBanner(
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(10.dp),
+        color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.55f),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(start = 12.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Icon(
+                imageVector = Icons.Default.Info,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                modifier = Modifier.size(18.dp),
+            )
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(
+                    text = "Google Play CSV snapshot · Offline",
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                )
+                Text(
+                    text = "Shows codenames, SoC, RAM, SDK & DPI — no cameras, battery, or pricing. See About for snapshot date.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            IconButton(
+                onClick = onDismiss,
+                modifier = Modifier.size(32.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Close,
+                    contentDescription = "Dismiss catalog info banner",
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(16.dp),
+                )
+            }
+        }
+    }
+}
+
 private fun createDeviceKey(deviceInfo: DeviceInfo): String = "${deviceInfo.id}-${deviceInfo.hashCode()}"
 
 @CircuitInject(screen = DevicesScreen::class, scope = AppScope::class)
@@ -85,6 +155,11 @@ fun DevicesUi(
     val layoutConfig = rememberDeviceListLayoutConfig()
     var isSearchExpanded by rememberSaveable { mutableStateOf(false) }
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+    val isBannerDismissed by remember(context) {
+        OnboardingManager.catalogBannerDismissedFlow(context)
+    }.collectAsState(initial = true)
 
     // Handle error messages with retry action
     LaunchedEffect(state.errorMessage) {
@@ -139,7 +214,7 @@ fun DevicesUi(
                         }
 
                         state.searchResultCount > 0 -> {
-                            "Android Universe" to "$formattedCount devices · Flagship first"
+                            "Android Universe" to "$formattedCount Play Catalog devices · Offline"
                         }
 
                         else -> {
@@ -233,6 +308,21 @@ fun DevicesUi(
                     state.eventSink(DevicesScreen.Event.ClearFilters)
                 },
             )
+
+            // Dismissible provenance banner clarifying dataset source & spec scope
+            if (!isBannerDismissed && !isSearchExpanded && state.searchQuery.isBlank() && !state.activeFilters.hasActiveFilters()) {
+                CatalogProvenanceBanner(
+                    onDismiss = {
+                        coroutineScope.launch {
+                            OnboardingManager.dismissCatalogBanner(context)
+                        }
+                    },
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 4.dp),
+                )
+            }
 
             // Device list with pull-to-refresh
             PullToRefreshBox(

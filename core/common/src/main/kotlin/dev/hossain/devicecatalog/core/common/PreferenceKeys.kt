@@ -27,4 +27,9 @@ object PreferenceKeys {
      * Key for storing onboarding completion status
      */
     const val ONBOARDING_COMPLETED = "onboarding_completed"
+
+    /**
+     * Key for storing whether the catalog provenance info banner was dismissed
+     */
+    const val CATALOG_PROVENANCE_BANNER_DISMISSED = "catalog_provenance_banner_dismissed"
 }

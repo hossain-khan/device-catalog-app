@@ -19,7 +19,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Devices
 import androidx.compose.material.icons.filled.Psychology
@@ -186,6 +188,7 @@ private fun OnboardingPage(
         modifier =
             modifier
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
@@ -219,15 +222,15 @@ private fun OnboardingPage(
         val title =
             when (page) {
                 0 -> {
-                    "Welcome to Android Device Universe"
+                    "Google Play's Device Catalog, Offline"
                 }
 
                 1 -> {
-                    "Explore Thousands of Devices"
+                    "Specs From the Play CSV"
                 }
 
                 else -> {
-                    "Test Your Knowledge"
+                    "Compare, Analyze & Quiz"
                 }
             }
 
@@ -244,18 +247,18 @@ private fun OnboardingPage(
         val description =
             when (page) {
                 0 -> {
-                    "Your comprehensive guide to exploring the world of Android devices. " +
-                        "Browse, search, and discover detailed specifications of thousands of devices."
+                    "An offline field guide to the official Google Play Supported Devices CSV catalog — " +
+                        "instant, ad-free, and built for Android developers and hardware nerds."
                 }
 
                 1 -> {
-                    "Use powerful search and filtering to find exactly what you're looking for. " +
-                        "Filter by manufacturer, form factor, RAM, and Android version."
+                    "Explore internal codenames, SoCs, GPUs, RAM tiers, ABIs, OpenGL ES, DPIs, and target SDKs. " +
+                        "Retail prices, camera specs, and battery sizes aren't part of the Play CSV."
                 }
 
                 else -> {
-                    "Challenge yourself with interactive quizzes, brand recognition challenges, " +
-                        "and device comparison tools. Learn while having fun!"
+                    "Compare devices side by side, inspect ecosystem breakdowns, and test your knowledge " +
+                        "of codenames, brands, and hardware specs."
                 }
             }
 
