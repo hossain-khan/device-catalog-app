@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.10.0] - 2026-12-28
+
+### Added
+- **Your Device in the Catalog** card on `DevicesUi` that matches `Build.DEVICE` / `Build.MANUFACTURER` / `Build.MODEL` against the offline Room catalog and opens its details in one tap (#299)
+- **Surprise Me** random device button (dice icon) in the `DevicesUi` top bar (#299)
+- **Catalog percentile badges** on `DeviceDetailsUi` comparing RAM and max SDK against the rest of the catalog using tiered copy (`Top X%`, `More/Newer than X%`, `Bottom X%`) and Material 3 semantic colors (#299, #301)
+- **Inline jargon helper tips** in `DeviceDetailsUi` for `Codename`, `Processor (SoC)`, `GPU`, `Screen Densities (DPI)`, `Supported ABIs`, `SDK / API Versions`, and `OpenGL ES Versions` (#300)
+- **Daily Codename challenge & streak tracking** in Quiz Hub with persistent `d streak`, `Best`, and `Solved` counters stored in DataStore (#302)
+- Dismissible **Google Play CSV snapshot · Offline** provenance banner on `DevicesUi` persisted in DataStore (#298)
+
+### Changed
+- Aligned Onboarding, Devices subtitle, and About screen copy around a unified offline Google Play Supported Devices CSV field-guide identity (#298)
+- Made `OnboardingPage` vertically scrollable for smaller viewports and larger font sizes (#298)
+- Changed all four `DeviceDetailsUi` accordion sections (`BASIC INFORMATION`, `HARDWARE SPECIFICATIONS`, `DISPLAY TELEMETRY`, `PLATFORM & ARCHITECTURE`) to start collapsed by default (#295)
+- Updated minor and patch dependencies (`activityCompose` `1.13.1`, `androidxUiAutomator` `2.4.1`, `circuit` `0.40.0`, `coil` `3.7.0`, `composeBom` `2026.12.00`, `coreKtx` `1.20.0`, `kotlin` `2.5.0`, `metro` `1.6.1`, `roborazzi` `1.84.0`) (#294)
+
+### Removed
+- Removed the orphaned `view_bookmarks` launcher shortcut and unused bookmark strings from `app/src/main/res` (tracked for proper implementation in #297) (#298)
+
 ## [2.9.0] - 2026-12-11
 
 ### Changed
