@@ -723,7 +723,13 @@ private fun BasicInfoCard(
     snackbarHostState: SnackbarHostState,
 ) {
     ExpandableInfoCard(title = "BASIC INFORMATION", defaultExpanded = false) {
-        InfoRow(label = "Codename", value = device.device, snackbarHostState = snackbarHostState, isMono = true)
+        InfoRow(
+            label = "Codename",
+            value = device.device,
+            snackbarHostState = snackbarHostState,
+            isMono = true,
+            hint = "Internal board/product name used in Google Play & ROM builds.",
+        )
         InfoRow(label = "Manufacturer", value = device.manufacturer, snackbarHostState = snackbarHostState)
         InfoRow(label = "Brand", value = device.brand, snackbarHostState = snackbarHostState)
         InfoRow(label = "Model", value = device.modelName, snackbarHostState = snackbarHostState)
@@ -751,6 +757,7 @@ private fun TechnicalSpecsCard(
                 value = device.processorName,
                 snackbarHostState = snackbarHostState,
                 isMono = true,
+                hint = "System-on-Chip combining CPU, modem, and memory controller.",
             )
         }
         if (device.gpu.isNotBlank()) {
@@ -759,6 +766,7 @@ private fun TechnicalSpecsCard(
                 value = device.gpu,
                 snackbarHostState = snackbarHostState,
                 isMono = true,
+                hint = "Graphics chip responsible for UI rendering and 3D games.",
             )
         }
     }
@@ -777,6 +785,7 @@ private fun ScreenInfoCard(device: AndroidDevice) {
             ChipRow(
                 label = "Screen Densities (DPI)",
                 items = device.screenDensities.map { "$it dpi" },
+                hint = "Dots per inch — higher values give sharper UI scaling (e.g., 480 dpi ≈ xxxhdpi).",
             )
         }
     }
@@ -790,18 +799,21 @@ private fun PlatformInfoCard(device: AndroidDevice) {
             ChipRow(
                 label = "Supported ABIs",
                 items = device.abis,
+                hint = "CPU instruction sets apps can run (e.g., arm64-v8a = 64-bit ARM).",
             )
         }
         if (device.sdkVersions.isNotEmpty()) {
             ChipRow(
                 label = "SDK / API Versions",
                 items = device.sdkVersions.map { "API $it" },
+                hint = "Android platform levels supported (e.g., API 35 = Android 15).",
             )
         }
         if (device.openGlEsVersions.isNotEmpty()) {
             ChipRow(
                 label = "OpenGL ES Versions",
                 items = device.openGlEsVersions,
+                hint = "Graphics API level used for 3D games and visual effects.",
             )
         }
     }
@@ -886,56 +898,70 @@ private fun InfoRow(
     value: String,
     snackbarHostState: SnackbarHostState,
     isMono: Boolean = false,
+    hint: String? = null,
 ) {
     val clipboard = LocalClipboard.current
     val coroutineScope = rememberCoroutineScope()
 
-    Row(
+    Column(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.weight(1f),
-        )
-        Spacer(modifier = Modifier.width(8.dp))
-        Text(
-            text = value,
-            style =
-                if (isMono) {
-                    MaterialTheme.typography.bodyMedium
-                        .copy(
-                            fontFamily = monoFontFamily,
-                            fontWeight = FontWeight.Medium,
-                        ).tabularNums
-                } else {
-                    MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
-                },
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.weight(1.8f),
-            textAlign = TextAlign.End,
-        )
-        IconButton(
-            onClick = {
-                coroutineScope.launch {
-                    val clipData = ClipData.newPlainText(label, value)
-                    clipboard.setClipEntry(ClipEntry(clipData))
-                    snackbarHostState.showSnackbar("Copied to clipboard")
-                }
-            },
-            modifier = Modifier.size(36.dp),
-            colors =
-                IconButtonDefaults.iconButtonColors(
-                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                ),
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                imageVector = Icons.Default.ContentCopy,
-                contentDescription = "Copy $label",
-                modifier = Modifier.size(16.dp),
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f),
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = value,
+                style =
+                    if (isMono) {
+                        MaterialTheme.typography.bodyMedium
+                            .copy(
+                                fontFamily = monoFontFamily,
+                                fontWeight = FontWeight.Medium,
+                            ).tabularNums
+                    } else {
+                        MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
+                    },
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1.8f),
+                textAlign = TextAlign.End,
+            )
+            IconButton(
+                onClick = {
+                    coroutineScope.launch {
+                        val clipData = ClipData.newPlainText(label, value)
+                        clipboard.setClipEntry(ClipEntry(clipData))
+                        snackbarHostState.showSnackbar("Copied to clipboard")
+                    }
+                },
+                modifier = Modifier.size(36.dp),
+                colors =
+                    IconButtonDefaults.iconButtonColors(
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    ),
+            ) {
+                Icon(
+                    imageVector = Icons.Default.ContentCopy,
+                    contentDescription = "Copy $label",
+                    modifier = Modifier.size(16.dp),
+                )
+            }
+        }
+        if (hint != null) {
+            Text(
+                text = hint,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
+                modifier = Modifier.padding(bottom = 2.dp),
             )
         }
     }
@@ -946,15 +972,25 @@ private fun InfoRow(
 private fun ChipRow(
     label: String,
     items: List<String>,
+    hint: String? = null,
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (hint != null) {
+                Text(
+                    text = hint,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
+                )
+            }
+        }
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
