@@ -291,18 +291,18 @@ private fun DeviceDetailsContent(
         // 4-Tile At-a-Glance Telemetry Bento Grid
         KeySpecsBentoGrid(device = device)
 
-        // Basic device information (Expanded by default)
+        // Basic device information (Collapsed by default)
         BasicInfoCard(device = device, snackbarHostState = snackbarHostState)
 
-        // Technical specifications (Expanded by default)
+        // Technical specifications (Collapsed by default)
         TechnicalSpecsCard(device = device, snackbarHostState = snackbarHostState)
 
-        // Screen information (Expanded by default)
+        // Screen information (Collapsed by default)
         if (device.screenSizes.isNotEmpty() || device.screenDensities.isNotEmpty()) {
             ScreenInfoCard(device = device)
         }
 
-        // Platform information (Expanded by default)
+        // Platform information (Collapsed by default)
         if (device.abis.isNotEmpty() || device.sdkVersions.isNotEmpty() || device.openGlEsVersions.isNotEmpty()) {
             PlatformInfoCard(device = device)
         }
@@ -628,7 +628,7 @@ private fun BasicInfoCard(
     device: AndroidDevice,
     snackbarHostState: SnackbarHostState,
 ) {
-    ExpandableInfoCard(title = "BASIC INFORMATION", defaultExpanded = true) {
+    ExpandableInfoCard(title = "BASIC INFORMATION", defaultExpanded = false) {
         InfoRow(label = "Codename", value = device.device, snackbarHostState = snackbarHostState, isMono = true)
         InfoRow(label = "Manufacturer", value = device.manufacturer, snackbarHostState = snackbarHostState)
         InfoRow(label = "Brand", value = device.brand, snackbarHostState = snackbarHostState)
@@ -642,7 +642,7 @@ private fun TechnicalSpecsCard(
     device: AndroidDevice,
     snackbarHostState: SnackbarHostState,
 ) {
-    ExpandableInfoCard(title = "HARDWARE SPECIFICATIONS", defaultExpanded = true) {
+    ExpandableInfoCard(title = "HARDWARE SPECIFICATIONS", defaultExpanded = false) {
         if (device.ram.isNotBlank()) {
             InfoRow(
                 label = "RAM",
@@ -672,7 +672,7 @@ private fun TechnicalSpecsCard(
 
 @Composable
 private fun ScreenInfoCard(device: AndroidDevice) {
-    ExpandableInfoCard(title = "DISPLAY TELEMETRY", defaultExpanded = true) {
+    ExpandableInfoCard(title = "DISPLAY TELEMETRY", defaultExpanded = false) {
         if (device.screenSizes.isNotEmpty()) {
             ChipRow(
                 label = "Screen Resolutions / Sizes",
@@ -691,7 +691,7 @@ private fun ScreenInfoCard(device: AndroidDevice) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PlatformInfoCard(device: AndroidDevice) {
-    ExpandableInfoCard(title = "PLATFORM & ARCHITECTURE", defaultExpanded = true) {
+    ExpandableInfoCard(title = "PLATFORM & ARCHITECTURE", defaultExpanded = false) {
         if (device.abis.isNotEmpty()) {
             ChipRow(
                 label = "Supported ABIs",
@@ -717,7 +717,7 @@ private fun PlatformInfoCard(device: AndroidDevice) {
 private fun ExpandableInfoCard(
     title: String,
     modifier: Modifier = Modifier.fillMaxWidth(),
-    defaultExpanded: Boolean = true,
+    defaultExpanded: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     var expanded by remember { mutableStateOf(defaultExpanded) }
