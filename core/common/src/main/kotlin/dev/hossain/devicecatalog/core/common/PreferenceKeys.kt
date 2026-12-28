@@ -32,4 +32,12 @@ object PreferenceKeys {
      * Key for storing whether the catalog provenance info banner was dismissed
      */
     const val CATALOG_PROVENANCE_BANNER_DISMISSED = "catalog_provenance_banner_dismissed"
+
+    /**
+     * Keys for Quiz Hub Daily Codename streak tracking
+     */
+    const val QUIZ_CURRENT_STREAK = "quiz_current_streak"
+    const val QUIZ_BEST_STREAK = "quiz_best_streak"
+    const val QUIZ_TOTAL_SOLVED = "quiz_total_solved"
+    const val QUIZ_LAST_SOLVED_DATE = "quiz_last_solved_date"
 }

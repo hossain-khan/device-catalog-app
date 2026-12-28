@@ -16,8 +16,16 @@ import dev.zacsweers.metro.AppScope
 data object QuizHubScreen : Screen {
     data class State(
         val quizTypes: List<QuizTypeInfo>,
+        val dailyCodename: DailyCodenameChallenge? = null,
         val eventSink: (Event) -> Unit,
     ) : CircuitUiState
+
+    data class DailyCodenameChallenge(
+        val codename: String,
+        val manufacturer: String,
+        val correctModelName: String,
+        val options: List<String>,
+    )
 
     sealed class Event : CircuitUiEvent {
         data class QuizSelected(

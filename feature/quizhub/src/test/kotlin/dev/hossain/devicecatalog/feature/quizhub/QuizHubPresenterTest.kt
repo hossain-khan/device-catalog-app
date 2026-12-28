@@ -2,6 +2,8 @@ package dev.hossain.devicecatalog.feature.quizhub
 
 import com.slack.circuit.test.FakeNavigator
 import com.slack.circuit.test.test
+import dev.hossain.devicecatalog.core.data.AndroidDeviceRepository
+import dev.hossain.devicecatalog.core.testing.FakeAndroidDeviceDao
 import dev.hossain.devicecatalog.feature.brandchallenge.BrandChallengeScreen
 import dev.hossain.devicecatalog.feature.devicecomparison.DeviceComparisonScreen
 import dev.hossain.devicecatalog.feature.phonequiz.selection.ManufacturerSelectionScreen
@@ -15,7 +17,8 @@ class QuizHubPresenterTest {
     fun `emits available quiz types and navigates to selected screens`() =
         runTest {
             val navigator = FakeNavigator(QuizHubScreen)
-            val presenter = QuizHubPresenter(navigator = navigator)
+            val repository = AndroidDeviceRepository(FakeAndroidDeviceDao())
+            val presenter = QuizHubPresenter(navigator = navigator, deviceRepository = repository)
 
             presenter.test {
                 val state = awaitItem()
