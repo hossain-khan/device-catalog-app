@@ -13,11 +13,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.layout.LazyLayoutCacheWindow
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridScope
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
 import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -379,32 +382,14 @@ fun DevicesUi(
                 },
             )
 
-            // Dismissible provenance banner clarifying dataset source & spec scope
-            if (!isBannerDismissed && !isSearchExpanded && state.searchQuery.isBlank() && !state.activeFilters.hasActiveFilters()) {
-                CatalogProvenanceBanner(
-                    onDismiss = {
-                        coroutineScope.launch {
-                            OnboardingManager.dismissCatalogBanner(context)
-                        }
-                    },
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 4.dp),
-                )
-            }
-
-            // "Your Device" match card (when the running device is found in the catalog)
-            val currentDevice = state.currentDevice
-            if (currentDevice != null && !isSearchExpanded && state.searchQuery.isBlank() && !state.activeFilters.hasActiveFilters()) {
-                YourDeviceCard(
-                    deviceInfo = currentDevice,
-                    onClick = { state.eventSink(DevicesScreen.Event.DeviceClicked(currentDevice)) },
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 4.dp),
-                )
+            val showHeaderBanners =
+                !isSearchExpanded && state.searchQuery.isBlank() && !state.activeFilters.hasActiveFilters()
+            val showProvenanceBanner = showHeaderBanners && !isBannerDismissed
+            val currentDevice = state.currentDevice.takeIf { showHeaderBanners }
+            val onDismissBanner: () -> Unit = {
+                coroutineScope.launch {
+                    OnboardingManager.dismissCatalogBanner(context)
+                }
             }
 
             // Device list with pull-to-refresh
@@ -452,6 +437,9 @@ fun DevicesUi(
                         PaginatedDeviceList(
                             state = state,
                             layoutConfig = layoutConfig,
+                            showProvenanceBanner = showProvenanceBanner,
+                            onDismissBanner = onDismissBanner,
+                            currentDevice = currentDevice,
                         )
                     }
 
@@ -464,6 +452,9 @@ fun DevicesUi(
                         RegularDeviceList(
                             state = state,
                             layoutConfig = layoutConfig,
+                            showProvenanceBanner = showProvenanceBanner,
+                            onDismissBanner = onDismissBanner,
+                            currentDevice = currentDevice,
                         )
                     }
                 }
@@ -507,6 +498,9 @@ private fun LoadingContent(
 private fun PaginatedDeviceList(
     state: DevicesScreen.State,
     layoutConfig: DeviceListLayoutConfig,
+    showProvenanceBanner: Boolean,
+    onDismissBanner: () -> Unit,
+    currentDevice: DeviceInfo?,
     modifier: Modifier = Modifier,
 ) {
     val lazyPagingItems = state.pagedDevices.collectAsLazyPagingItems()
@@ -542,6 +536,15 @@ private fun PaginatedDeviceList(
                 contentPadding = layoutConfig.contentPadding,
                 verticalArrangement = Arrangement.spacedBy(layoutConfig.itemSpacing),
             ) {
+                catalogHeaderItems(
+                    showProvenanceBanner = showProvenanceBanner,
+                    onDismissBanner = onDismissBanner,
+                    currentDevice = currentDevice,
+                    onCurrentDeviceClick = { device ->
+                        state.eventSink(DevicesScreen.Event.DeviceClicked(device))
+                    },
+                )
+
                 items(
                     count = lazyPagingItems.itemCount,
                     key = lazyPagingItems.itemKey { device -> createDeviceKey(device) },
@@ -605,6 +608,15 @@ private fun PaginatedDeviceList(
                 verticalItemSpacing = layoutConfig.itemSpacing,
                 horizontalArrangement = Arrangement.spacedBy(layoutConfig.itemSpacing),
             ) {
+                catalogHeaderItems(
+                    showProvenanceBanner = showProvenanceBanner,
+                    onDismissBanner = onDismissBanner,
+                    currentDevice = currentDevice,
+                    onCurrentDeviceClick = { device ->
+                        state.eventSink(DevicesScreen.Event.DeviceClicked(device))
+                    },
+                )
+
                 items(
                     count = lazyPagingItems.itemCount,
                     key = lazyPagingItems.itemKey { device -> createDeviceKey(device) },
@@ -665,6 +677,9 @@ private fun PaginatedDeviceList(
 private fun RegularDeviceList(
     state: DevicesScreen.State,
     layoutConfig: DeviceListLayoutConfig,
+    showProvenanceBanner: Boolean,
+    onDismissBanner: () -> Unit,
+    currentDevice: DeviceInfo?,
     modifier: Modifier = Modifier,
 ) {
     when {
@@ -674,6 +689,15 @@ private fun RegularDeviceList(
                 contentPadding = layoutConfig.contentPadding,
                 verticalArrangement = Arrangement.spacedBy(layoutConfig.itemSpacing),
             ) {
+                catalogHeaderItems(
+                    showProvenanceBanner = showProvenanceBanner,
+                    onDismissBanner = onDismissBanner,
+                    currentDevice = currentDevice,
+                    onCurrentDeviceClick = { device ->
+                        state.eventSink(DevicesScreen.Event.DeviceClicked(device))
+                    },
+                )
+
                 items(
                     items = state.devices,
                     key = { device -> createDeviceKey(device) },
@@ -697,6 +721,15 @@ private fun RegularDeviceList(
                 verticalItemSpacing = layoutConfig.itemSpacing,
                 horizontalArrangement = Arrangement.spacedBy(layoutConfig.itemSpacing),
             ) {
+                catalogHeaderItems(
+                    showProvenanceBanner = showProvenanceBanner,
+                    onDismissBanner = onDismissBanner,
+                    currentDevice = currentDevice,
+                    onCurrentDeviceClick = { device ->
+                        state.eventSink(DevicesScreen.Event.DeviceClicked(device))
+                    },
+                )
+
                 items(
                     items = state.devices,
                     key = { device -> createDeviceKey(device) },
@@ -710,6 +743,62 @@ private fun RegularDeviceList(
                     )
                 }
             }
+        }
+    }
+}
+
+private fun LazyListScope.catalogHeaderItems(
+    showProvenanceBanner: Boolean,
+    onDismissBanner: () -> Unit,
+    currentDevice: DeviceInfo?,
+    onCurrentDeviceClick: (DeviceInfo) -> Unit,
+) {
+    if (showProvenanceBanner) {
+        item(key = "catalog_provenance_banner") {
+            CatalogProvenanceBanner(
+                onDismiss = onDismissBanner,
+                modifier = Modifier.fillMaxWidth().animateItem(),
+            )
+        }
+    }
+    if (currentDevice != null) {
+        item(key = "your_device_card") {
+            YourDeviceCard(
+                deviceInfo = currentDevice,
+                onClick = { onCurrentDeviceClick(currentDevice) },
+                modifier = Modifier.fillMaxWidth().animateItem(),
+            )
+        }
+    }
+}
+
+private fun LazyStaggeredGridScope.catalogHeaderItems(
+    showProvenanceBanner: Boolean,
+    onDismissBanner: () -> Unit,
+    currentDevice: DeviceInfo?,
+    onCurrentDeviceClick: (DeviceInfo) -> Unit,
+) {
+    if (showProvenanceBanner) {
+        item(
+            key = "catalog_provenance_banner",
+            span = StaggeredGridItemSpan.FullLine,
+        ) {
+            CatalogProvenanceBanner(
+                onDismiss = onDismissBanner,
+                modifier = Modifier.fillMaxWidth().animateItem(),
+            )
+        }
+    }
+    if (currentDevice != null) {
+        item(
+            key = "your_device_card",
+            span = StaggeredGridItemSpan.FullLine,
+        ) {
+            YourDeviceCard(
+                deviceInfo = currentDevice,
+                onClick = { onCurrentDeviceClick(currentDevice) },
+                modifier = Modifier.fillMaxWidth().animateItem(),
+            )
         }
     }
 }
