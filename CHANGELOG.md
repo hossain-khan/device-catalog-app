@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.10.1] - 2026-12-28
+
+### Fixed
+- Moved the **Google Play CSV snapshot** provenance banner and **Your Device in the Catalog** card into the scrollable device list (`LazyColumn` / full-span `LazyVerticalStaggeredGrid`) so they scroll away smoothly instead of staying pinned while browsing (#306)
+
+### Changed
+- Added fresh `v2.10.0` Light and Dark demo-mode screenshots and regenerated Google Play assets across Phone, Foldable (`Pixel_10_Pro_Fold`), and 10-inch Tablet galleries (#304, #305)
+
 ## [2.10.0] - 2026-12-28
 
 ### Added

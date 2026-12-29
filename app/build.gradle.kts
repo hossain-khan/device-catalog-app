@@ -16,8 +16,8 @@ android {
 
     defaultConfig {
         applicationId = "dev.hossain.devicecatalog"
-        versionCode = 26
-        versionName = "2.10.0"
+        versionCode = 27
+        versionName = "2.10.1"
 
         // Read key or other properties from local.properties
         val localProperties =
