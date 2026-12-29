@@ -160,7 +160,7 @@ fun AppNavigation(
  * Shows navigation items with icons and labels in a permanent side drawer.
  */
 @Composable
-private fun AppNavigationDrawerContent(
+internal fun AppNavigationDrawerContent(
     selectedDestination: NavigationDestination,
     onNavigationDestinationClicked: (NavigationDestination) -> Unit,
     modifier: Modifier = Modifier,
@@ -215,7 +215,7 @@ private fun AppNavigationDrawerContent(
 }
 
 @Composable
-private fun AppNavigationRail(
+internal fun AppNavigationRail(
     selectedDestination: NavigationDestination,
     onNavigationDestinationClicked: (NavigationDestination) -> Unit,
     modifier: Modifier = Modifier,
@@ -255,7 +255,7 @@ private fun AppNavigationRail(
 }
 
 @Composable
-private fun AppBottomNavigation(
+internal fun AppBottomNavigation(
     selectedDestination: NavigationDestination,
     onNavigationDestinationClicked: (NavigationDestination) -> Unit,
     modifier: Modifier = Modifier,
