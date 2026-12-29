@@ -52,12 +52,16 @@ sealed class NavigationDestination(
     companion object {
         // NOTE: The ordering of these destinations matters for the bottom navigation
         // and navigation rail. The first destination will be the default selected one.
-        val destinations =
+        // Lazily initialized to avoid a static initialization cycle where a subclass
+        // (e.g. Devices) being initialized before the companion would populate the list
+        // with null entries.
+        val destinations: List<NavigationDestination> by lazy {
             listOf(
                 NavigationDestination.Devices,
                 NavigationDestination.Quiz,
                 NavigationDestination.Stats,
                 NavigationDestination.About,
             )
+        }
     }
 }

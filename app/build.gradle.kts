@@ -9,6 +9,7 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.metro)
     alias(libs.plugins.kotlinter)
+    alias(libs.plugins.roborazzi)
 }
 
 android {
@@ -102,6 +103,10 @@ android {
         // for dependency injection. Activities are injected via constructor parameters and
         // instantiated by Metro rather than the Android system's default no-arg constructor.
         disable += "Instantiatable"
+    }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
     }
 }
 
@@ -205,6 +210,9 @@ dependencies {
     debugImplementation(libs.androidx.ui.test.manifest)
     debugImplementation(libs.androidx.ui.tooling)
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.ui.test.manifest)
+    testImplementation(project(":core:screenshot-testing"))
 }
 
 metro {
